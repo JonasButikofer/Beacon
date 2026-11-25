@@ -7,7 +7,8 @@ version: 2
 sources:
   - name: bronze
     database: beacon
-    schema: bronze
+    # The sandbox target (oncall/) points this at its cloned bronze tables.
+    schema: "{{ var('bronze_schema', 'bronze') }}"
     tables:
       - name: markets_raw
         description: Daily OHLCV bars for the watchlist ETFs from Tiingo. Incremental MERGE on (symbol, obs_date).
