@@ -62,3 +62,15 @@ resources:
           run_if: ALL_DONE
           run_job_task:
             job_id: ${resources.jobs.beacon_quality.id}
+
+        # Refresh the dashboard while dbt has the warehouse awake. It used to
+        # have its own 3 AM schedule, which started the warehouse a second
+        # time each night and paid for a second idle auto-stop window. That
+        # schedule is paused; this task replaces it.
+        - task_key: refresh_dashboard
+          depends_on:
+            - task_key: dbt_build
+          run_if: ALL_DONE
+          dashboard_task:
+            dashboard_id: ${var.dashboard_id}
+            warehouse_id: ${var.warehouse_id}

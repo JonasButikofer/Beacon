@@ -20,6 +20,12 @@ variables:
     description: SQL warehouse the dbt task runs on.
     lookup:
       warehouse: Serverless Starter Warehouse
+  dashboard_id:
+    description: >-
+      AI/BI dashboard that beacon_daily refreshes after dbt ("Beacon Market
+      Dashboard"). It's built in the UI, not in this bundle, so its ID is
+      pinned here; the bundle's name lookup doesn't find it.
+    default: 01f1d7c9e0151680b1798767f2c05986
   intraday_schedule:
     description: >-
       PAUSED or UNPAUSED for beacon_stream and beacon_quotes_loader. Off by
