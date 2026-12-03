@@ -64,7 +64,7 @@ def _finish(graph, cfg) -> int:
 
 
 def run_incident(incident: dict) -> int:
-    from .agentic.graph import build, checkpointer
+    from .agentic.graph import build, checkpointer, run_config
     from . import incidents
     # Decide now whether a human must approve the push, and keep it in the incident (graph state). Reading
     # ONCALL_CONFIRM at handoff time instead let `oncall resume --reject` from a fresh shell push anyway.
@@ -72,7 +72,7 @@ def run_incident(incident: dict) -> int:
     incidents.save(incident)
     print(f"Incident {incident['incident_id']}: {incident['summary']} (code: {incident['base_ref']})")
     graph = build(checkpointer())
-    cfg = {"configurable": {"thread_id": incident["incident_id"]}, "recursion_limit": 60}
+    cfg = run_config(incident)
     for update in graph.stream({"incident": incident, "events": [], "usage": []}, cfg, stream_mode="updates"):
         _print_events(update)
     return _finish(graph, cfg)
@@ -80,9 +80,12 @@ def run_incident(incident: dict) -> int:
 
 def resume(incident_id: str, approve: bool) -> int:
     from langgraph.types import Command
-    from .agentic.graph import build, checkpointer
+    from .agentic.graph import build, checkpointer, run_config
     graph = build(checkpointer())
     cfg = {"configurable": {"thread_id": incident_id}, "recursion_limit": 60}
+    incident = graph.get_state(cfg).values.get("incident")
+    if incident:
+        cfg = run_config(incident, resume=True)
     for update in graph.stream(Command(resume="approve" if approve else "reject"), cfg, stream_mode="updates"):
         _print_events(update)
     return _finish(graph, cfg)

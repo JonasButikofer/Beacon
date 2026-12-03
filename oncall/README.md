@@ -36,6 +36,8 @@ uv run oncall install-hooks  # re-embed on every commit/merge to master
 
 It reads `DATABRICKS_HOST`, `DATABRICKS_TOKEN` and `DATABRICKS_HTTP_PATH` from the repo's `.env`. The Anthropic key comes from `ANTHROPIC_API_KEY`. If that's unset, it's read from the Databricks secret `beacon/anthropic_api_key`, the one `agent/diagnose.py` already uses. PRs go through the `gh` CLI.
 
+**Tracing (optional).** With `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and `LANGSMITH_PROJECT=beacon-oncall` in `.env`, every run shows up in LangSmith as a tree: graph node → agent → model call / tool call, with inputs, outputs, tokens and latency. The agentic graph is traced through LangChain. The non-agentic LLM calls go through `wrap_anthropic` and `@traceable`. Each incident is named by its id and tagged `agentic`/`rag`, `seed:<name>` and `eval:<run_id>`, so one eval run can be filtered and compared. A trace holds everything the agents saw (prompts, query results, code, logs) and goes to LangSmith's servers.
+
 Settings (models, limits, budget) are in [beacon_oncall/config.py](beacon_oncall/config.py). Environment switches:
 - `ONCALL_PUSH=0` keeps fix branches local (no GitHub).
 - `ONCALL_CONFIRM=1` pauses before pushing until you run `oncall resume <id> --approve`.

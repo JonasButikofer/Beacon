@@ -15,8 +15,13 @@ Graded against the IS 590 group presentation rubric (Fall 2026). Points in brack
   results into the deck. `agent/diagnose.py` can't take the dbt seeds, so
   the comparison is Phase 2 agentic vs Phase 1 RAG. Optional: `--memory none`
   ablation to show what memory buys.
-- [ ] **Traces.** LangSmith is in the plan (architecture §5.6) but not wired.
-  Screenshots of tool calls, reasoning steps and latency for the deck.
+- [x] **Traces wired** (2026-12-03). LangSmith project `beacon-oncall`: graph
+  traced via LangChain, Phase 1 via `wrap_anthropic` + `@traceable`, runs
+  named by incident id and tagged `seed:*`, `eval:*`, `agentic`/`rag`.
+- [ ] **Trace screenshots for the deck**: one incident tree with per-node
+  latency; one model call's tokens/cost next to the report's cost table; a
+  tool call that hit a guardrail (`run_sql` → `Read-only access`); the eval
+  run filtered by `eval:<run_id>` with latency and cost columns.
 - [x] **Show the guardrails firing** [10]. `oncall guardrails` writes
   `eval/results/guardrails.md`: 16/16 code guardrails behave as expected,
   plus the live runs (budget stop, model-call cap, approval pause). Found and

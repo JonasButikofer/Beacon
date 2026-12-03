@@ -241,6 +241,24 @@ def build(checkpointer=None):
     return g.compile(checkpointer=checkpointer)
 
 
+def run_config(incident: dict, *, resume: bool = False) -> dict:
+    """Graph config: the checkpoint thread, plus a run name, tags and metadata so each incident is easy to
+    find in LangSmith (filter by tag `seed:gdp_threshold`, `eval:<run_id>`, ...). Harmless when tracing is off."""
+    seed = (incident.get("seed") or {}).get("name")
+    tags = ["agentic", f"source:{incident.get('source')}"] + ([f"seed:{seed}"] if seed else [])
+    if os.getenv("ONCALL_EVAL_RUN"):
+        tags.append(f"eval:{os.environ['ONCALL_EVAL_RUN']}")
+    if resume:
+        tags.append("resume")
+    return {"configurable": {"thread_id": incident["incident_id"]}, "recursion_limit": 60,
+            "run_name": f"{'resume ' if resume else ''}{incident['incident_id']}", "tags": tags,
+            "metadata": {"incident_id": incident["incident_id"], "base_ref": incident.get("base_ref"),
+                         "summary": incident.get("summary"), "seed": seed,
+                         "eval_run": os.getenv("ONCALL_EVAL_RUN"),
+                         "models": {"diagnostician": C.DIAGNOSTICIAN_MODEL, "sandbox": C.SANDBOX_MODEL,
+                                    "dev": C.DEV_MODEL}}}
+
+
 def checkpointer() -> SqliteSaver:
     return SqliteSaver(sqlite3.connect(str(C.CHECKPOINT_DB), check_same_thread=False))
 

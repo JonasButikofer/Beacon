@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import re
 
+from langsmith import traceable
+
 from .. import config as C
 from .. import llm, repo, store
 from .index_code import state as index_state
@@ -51,6 +53,7 @@ def _named_files(failure: str) -> list[str]:
     return sorted(set(hits))[:4]
 
 
+@traceable(name="retrieve: past fixes + code")
 def retrieve(failure: str, k_fixes: int = 4, k_code: int = 6) -> dict:
     fixes = store.search_fixes(failure, k=k_fixes, max_distance=0.8)
     code = store.search_code(failure, k=k_code)
@@ -77,6 +80,7 @@ def _context(ctx: dict) -> str:
     return "\n\n".join(parts)
 
 
+@traceable(name="recommend (Phase 1 RAG)", tags=["phase1", "rag"])
 def recommend(failure: str) -> dict:
     ctx = retrieve(failure)
     r = llm.client().messages.create(

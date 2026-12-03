@@ -27,7 +27,13 @@ def api_key() -> str:
 
 @lru_cache(maxsize=1)
 def client() -> anthropic.Anthropic:
-    return anthropic.Anthropic(api_key=api_key())
+    """The plain Anthropic SDK client (used by the non-agentic LLM 1 and LLM 2). With LANGSMITH_TRACING=true
+    it's wrapped so those calls show up in LangSmith too; the LangChain agents are traced without this."""
+    c = anthropic.Anthropic(api_key=api_key())
+    if os.getenv("LANGSMITH_TRACING", "").lower() == "true":
+        from langsmith.wrappers import wrap_anthropic
+        c = wrap_anthropic(c)
+    return c
 
 
 def chat_model(model: str, effort: str = "medium", max_tokens: int = 16000):

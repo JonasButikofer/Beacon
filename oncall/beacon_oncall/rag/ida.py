@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from langsmith import traceable
 from pydantic import BaseModel, Field
 
 from .. import config as C
@@ -45,6 +46,7 @@ def commit_text(sha: str) -> str:
     return repo.show(sha)
 
 
+@traceable(name="LLM 1: extract fix records")
 def extract(text: str, source: str) -> tuple[list[FixRecord], dict]:
     r = llm.client().messages.parse(
         model=C.IDA_MODEL, max_tokens=8000, system=SYSTEM,
@@ -58,6 +60,7 @@ def extract(text: str, source: str) -> tuple[list[FixRecord], dict]:
     return r.parsed_output.fixes, usage
 
 
+@traceable(name="ingest-fix", tags=["phase1", "ida"])
 def ingest(text: str, source: str, save: bool = True) -> dict:
     records, usage = extract(text, source)
     ids = [store.add_fix(rec, origin="engineer", source=source) for rec in records] if save else []

@@ -179,9 +179,9 @@ def _cleanup_incident(inc: dict) -> None:
 
 
 def trial_agentic(inc: dict) -> dict:
-    from .agentic.graph import build, checkpointer
+    from .agentic.graph import build, checkpointer, run_config
     graph = build(checkpointer())
-    cfg = {"configurable": {"thread_id": inc["incident_id"]}, "recursion_limit": 60}
+    cfg = run_config(inc)
     timeline, t_prev = [], time.time()
     try:
         for update in graph.stream({"incident": inc, "events": [], "usage": []}, cfg, stream_mode="updates"):
@@ -202,9 +202,14 @@ def trial_agentic(inc: dict) -> dict:
 
 
 def trial_rag(inc: dict) -> dict:
+    import langsmith
     from .agentic.graph import _failure_text
     from .rag.recommend import recommend
-    out = recommend(_failure_text(inc))
+    seed = inc["seed"]["name"]
+    with langsmith.tracing_context(tags=["rag", f"seed:{seed}", f"eval:{os.getenv('ONCALL_EVAL_RUN', '')}"],
+                                   metadata={"incident_id": inc["incident_id"], "seed": seed,
+                                             "eval_run": os.getenv("ONCALL_EVAL_RUN")}):
+        out = recommend(_failure_text(inc))
     ctx = out["context"]
     return {"recommendation": out["recommendation"], "usage": [out["usage"]],
             "context": {"fixes": [h["record"]["title"] for h in ctx["fixes"]],
@@ -325,7 +330,7 @@ def _launch(system: str, seed: str, n: int, run_dir: Path, snap: Path, base_inci
     inc["detected_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (tdir / "incident.json").write_text(json.dumps(inc, indent=1, default=str), encoding="utf-8")
     env = {**os.environ, "ONCALL_DATA_DIR": str(tdir / "data"), "ONCALL_PUSH": "0", "ONCALL_OPS_ROW": "0",
-           "ONCALL_CONFIRM": "0", "ONCALL_KEEP_SANDBOX": "0"}
+           "ONCALL_CONFIRM": "0", "ONCALL_KEEP_SANDBOX": "0", "ONCALL_EVAL_RUN": run_dir.name}
     print(f"[{time.strftime('%H:%M:%S')}] {seed} {system} #{n} ({inc['incident_id']}) ...", flush=True)
     with open(tdir / "log.txt", "w", encoding="utf-8") as log:
         subprocess.run([sys.executable, "-m", "beacon_oncall.eval", "trial", system,
