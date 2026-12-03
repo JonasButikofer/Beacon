@@ -1,0 +1,19 @@
+#data-eng thread, Oct 26
+
+jonas  8:02 PM
+beacon_daily dbt_build failed after the full FRED history backfill landed:
+  Database Error in model int_macro_daily
+  [DIVIDE_BY_ZERO] Division by zero. Use `try_divide` to tolerate divisor being 0 and return NULL instead. SQLSTATE: 22012
+
+jonas  8:09 PM
+found it. pct_chg_12m = (c.value / c.value_12m_ago - 1) * 100. with full history, FEDFUNDS and T10Y2Y
+sat at exactly 0 twelve months back for some dates, and the warehouse runs with ANSI mode on, so the
+division throws instead of returning null
+
+jonas  8:15 PM
+fix: (try_divide(c.value, c.value_12m_ago) - 1) * 100 in dbt/models/intermediate/int_macro_daily.sql,
+plus a comment saying why. pct change from zero is undefined anyway so NULL is the right answer.
+updated the column description in _intermediate.yml. dbt build -s +int_macro_daily+ passes. commit 00d63f0
+
+jonas  8:16 PM
+note to self: any ratio over rates/spreads should use try_divide, they can be 0

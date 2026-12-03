@@ -1,0 +1,7 @@
+ingest_tiingo_news has been failing with
+  RuntimeError: Tiingo News API returned 403 — this key's plan may not include news
+Checked Tiingo's pricing: news is not on the free plan. Nothing wrong in our code; retrying won't help.
+Disabled the ingest_tiingo_news task in resources/beacon_batch.job.yml (commented out, with a note on how to
+re-enable), set NEWS_CHECK_ENABLED = False in agent/config.py so news_freshness/news_duplicates stop failing,
+and decided to replace it with Finnhub company news (we already have a key; 60 calls/min free).
+Lesson: separate "403 not entitled" from "no data" in every ingest and fail with a clear message.
