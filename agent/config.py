@@ -32,7 +32,7 @@ FRED_MAX_LAG_DAYS = {
     "UNRATE": 100,
     "FEDFUNDS": 100,
     "UMCSENT": 100,
-    "GDP": 230,
+    "GDP": 120,
 }
 
 # news_raw: hours since the newest published article. Weekends are slow.
