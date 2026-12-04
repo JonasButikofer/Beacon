@@ -358,7 +358,13 @@ def run(seeds: list[str], trials: int, systems: list[str], memory: str, label: s
             "models": {"diagnostician": C.DIAGNOSTICIAN_MODEL, "sandbox": C.SANDBOX_MODEL, "dev": C.DEV_MODEL,
                        "recommender": C.RECOMMENDER_MODEL},
             "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    (run_dir / "meta.json").write_text(json.dumps(meta, indent=1))
+    from . import repo
+    meta["code_commit"] = repo.head_sha("HEAD")
+    meta_path = run_dir / "meta.json"
+    if meta_path.exists():               # resuming a run: keep when it started and on which code
+        old = json.loads(meta_path.read_text())
+        meta.update({k: old[k] for k in ("started_at", "code_commit") if old.get(k)})
+    meta_path.write_text(json.dumps(meta, indent=1))
     snap = _memory_snapshot(run_dir, memory)
     for seed in seeds:
         base = _seed_incident(run_dir, seed)

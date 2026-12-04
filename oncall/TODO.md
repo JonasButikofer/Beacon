@@ -34,16 +34,24 @@ Graded against the IS 590 group presentation rubric (Fall 2026). Points in brack
     #2-#5 by accident; all closed, branches deleted.
   - incident ids were per-minute; two runs in one minute collided
   - `oncall run` crashed printing ⏸ on the Windows console
-- [ ] Re-run `oncall eval` once. The 2026-12-02 run predates the guardrail
-  wiring (the policy allows every real fix it produced, so results shouldn't
-  move, but the deck should cite a run on the final code).
+- [ ] **Non-Anthropic agent experiment** (planned). First make
+  `llm.cost_usd()` fail on a model missing from `PRICES`: today it returns $0,
+  which also disables the $3 budget guardrail. `chat_model()` hardcodes
+  `ChatAnthropic` + `effort`. Swap one agent via `ONCALL_<AGENT>_MODEL` and
+  compare with `oncall eval`. The Dev agent is 2/3 of LLM cost; Sandbox is ~1%.
+- [ ] Re-run `oncall eval` once, after the new agent (user's call
+  2026-12-03). The 2026-12-02 run predates the guardrail wiring; the deck
+  should cite a run on the final code. It will also be traced (`eval:<id>`).
 - [ ] **Turn the hitl stub test into a real test.** The no-network approve /
   reject test lives only in the session scratchpad; add pytest and keep it.
-- [ ] Commit `oncall/`. All of it is untracked.
-- [ ] Clean up leftovers: old `.sandboxes/` dirs, `oncall/*` and `seed/*`
-  branches, stray `beacon.sbx_*` schemas from crashed runs.
+- [x] Commit `oncall/` (5a9e138, 6af992a on feature/oncall-agents; not pushed).
+- [ ] Minor cleanup: 31 KB of old `.sandboxes/` dirs and branch
+  `oncall/inc-20261125-2338-gdp/fix-1`. (`seed/*` branches are rebuilt by
+  every seed run; no stray `sbx_*` schemas as of 2026-12-03.)
 - [ ] `oncall run <path>` only works from `oncall/`. Resolve the path from
-  anywhere, or add `--latest-seed`.
+  anywhere, or add `--latest-seed`. You hit this during the first demo.
+- [ ] Merge or PR `feature/oncall-agents` into master when it's final (it also
+  carries the beacon_daily dashboard-refresh change, 62394b4).
 
 ## Presentation
 
@@ -58,11 +66,20 @@ Graded against the IS 590 group presentation rubric (Fall 2026). Points in brack
 - [ ] **Architecture justification** [10]. The plan said Supervisor (Lab 5);
   the build is sequential with a retry loop. Say why (can't fix before
   reproducing). Tie design mistakes avoided and success metrics to this system.
-- [ ] **Cost/benefit, both phases** [10]. Add Databricks warehouse cost per
-  sandbox run, build time, upkeep (seeds, code index), risks (wrong fix merged,
-  prod rows sent to Anthropic, prompt injection through error logs), and
-  minutes saved.
+- [ ] **Cost/benefit, both phases** [10]. Numbers so far: agentic ≈ $0.20
+  LLM (Dev $0.13, Diagnostician $0.06, Sandbox $0.002) + ≈ $0.20-0.25
+  warehouse per incident at list price (billing tables, eval window); 1-6
+  min. RAG ≈ $0.002 and 15 s. Nightly beacon_daily warehouse ≈ $0.15 after
+  the auto-stop change. Still to add: build time, upkeep (seeds, code index),
+  risks (wrong fix merged, prod rows and code sent to Anthropic and
+  LangSmith, prompt injection through error logs), minutes saved vs by hand.
 - [ ] **Phase 1 demo.** Include the `adjClose` moment: the recommender says the
   indexed code doesn't contain the column instead of inventing a fix.
 - [ ] **Timing.** A run takes 1-5 minutes. Run one live, keep a recording as
   backup. Every member owns a part for Q&A.
+- [ ] **Live demo setup** (built 2026-12-03): two terminals side by side,
+  left `ONCALL_PUSH=0 uv run oncall run <incident>` (live narration), right
+  `uv run oncall warehouse` (SQL feed). Live: gdp_threshold (~1.5 min).
+  Recorded: divide_by_zero, which shows dbt reproducing DIVIDE_BY_ZERO, then
+  the fix building. Wake the warehouse first: the first query after auto-stop
+  took ~10 s. Pre-seed the incident; `oncall seed` itself takes ~30 s.

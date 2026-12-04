@@ -20,6 +20,7 @@ Evaluation (both systems on the seeds, scored against known answers):
   oncall eval [--seeds a,b] [--trials 3] [--systems agentic,rag] [--memory engineer|none] [--label x]
   oncall eval --rescore <run_id>                   rebuild the summary from saved trials
   oncall guardrails                                trigger every code guardrail once, write the evidence
+  oncall warehouse [--since ISO] [--until ISO]     live (or replayed) feed of the SQL the agents run
 """
 from __future__ import annotations
 
@@ -63,6 +64,16 @@ def _finish(graph, cfg) -> int:
     return 0
 
 
+def _live(cfg: dict) -> dict:
+    """Add live narration (each step and tool call as it happens) unless ONCALL_QUIET=1."""
+    if os.getenv("ONCALL_QUIET", "0") == "1":
+        return cfg
+    from .agentic.live import LiveNarrator
+    if os.name == "nt":
+        os.system("")                    # ANSI colors in the Windows console
+    return {**cfg, "callbacks": [LiveNarrator(color=os.getenv("NO_COLOR") is None)]}
+
+
 def run_incident(incident: dict) -> int:
     from .agentic.graph import build, checkpointer, run_config
     from . import incidents
@@ -72,7 +83,7 @@ def run_incident(incident: dict) -> int:
     incidents.save(incident)
     print(f"Incident {incident['incident_id']}: {incident['summary']} (code: {incident['base_ref']})")
     graph = build(checkpointer())
-    cfg = run_config(incident)
+    cfg = _live(run_config(incident))
     for update in graph.stream({"incident": incident, "events": [], "usage": []}, cfg, stream_mode="updates"):
         _print_events(update)
     return _finish(graph, cfg)
@@ -85,7 +96,7 @@ def resume(incident_id: str, approve: bool) -> int:
     cfg = {"configurable": {"thread_id": incident_id}, "recursion_limit": 60}
     incident = graph.get_state(cfg).values.get("incident")
     if incident:
-        cfg = run_config(incident, resume=True)
+        cfg = _live(run_config(incident, resume=True))
     for update in graph.stream(Command(resume="approve" if approve else "reject"), cfg, stream_mode="updates"):
         _print_events(update)
     return _finish(graph, cfg)
@@ -143,7 +154,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--systems", default="agentic,rag"); s.add_argument("--memory", choices=["engineer", "none"],
                                                                         default="engineer")
     s.add_argument("--label", default=""); s.add_argument("--rescore", metavar="RUN_ID")
+    s.add_argument("--publish", metavar="RUN_ID", help="write a saved run to beacon.oncall_eval")
+    s.add_argument("--no-publish", action="store_true", help="don't write results to beacon.oncall_eval")
     sub.add_parser("guardrails")
+    s = sub.add_parser("warehouse"); s.add_argument("--since"); s.add_argument("--until")
+    s.add_argument("--interval", type=float, default=2.0); s.add_argument("--width", type=int, default=110)
+    s.add_argument("--no-color", action="store_true")
     a = ap.parse_args(argv)
     # Output has ✅ ⏸ etc.; Windows consoles default to cp1252 and would crash mid-run on them.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -215,6 +231,9 @@ def main(argv: list[str] | None = None) -> int:
         from .rag.app import launch
         launch(a.port, a.share)
         return 0
+    if a.cmd == "warehouse":
+        from .warehouse_feed import feed
+        return feed(a.since, a.until, a.interval, a.width, color=not a.no_color)
     if a.cmd == "guardrails":
         from .guardrails import write
         out = write()
@@ -223,8 +242,20 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "eval":
         from . import eval as ev
         from .seeds import SEEDS
+        def publish(run_id: str) -> None:
+            from .eval_store import SCHEMA, publish as pub
+            r = pub(run_id)
+            run = r["run"]
+            print(f"Published to {SCHEMA}: 1 run, {r['trials']} trials, {r['agent_calls']} agent calls. "
+                  f"Meets bar: {run['meets_bar']}. LLM ${run['llm_cost_usd']:.2f} + warehouse "
+                  f"~${run['warehouse_cost_est_usd']:.2f} (at ${r['usd_per_dbu']:.2f}/DBU).")
+        if a.publish:
+            publish(a.publish)
+            return 0
         if a.rescore:
             print(f"Summary: {ev.write_summary(a.rescore)}")
+            if not a.no_publish:
+                publish(a.rescore)
             return 0
         seeds = list(SEEDS) if a.seeds == "all" else a.seeds.split(",")
         systems = a.systems.split(",")
@@ -235,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
         out = ev.run(seeds, a.trials, systems, a.memory, a.label)
         print(f"\nSummary: {out}\n")
         print(out.read_text(encoding="utf-8"))
+        if not a.no_publish:
+            publish(out.stem)
         return 0
     return 1
 

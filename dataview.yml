@@ -20,7 +20,8 @@ medallion:
 
 drift:
   # The data quality agent's tables are created by agent/run_checks.py, not dbt.
-  ignore: ["beacon.ops.*"]
+  # beacon.oncall_eval holds the oncall agents' eval results (oncall/, `oncall eval`), written by eval code.
+  ignore: ["beacon.ops.*", "beacon.oncall_eval.*"]
 
 lineage_overrides:
   - from: "ext:/Volumes/beacon/bronze/quote_landing/"

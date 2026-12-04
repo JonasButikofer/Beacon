@@ -73,6 +73,15 @@ handoff   draft PR https://github.com/.../pull/N · report data/reports/<id>.md 
 PAGE  inc-...  [morning_queue]  1 tested fix(es) ready   cost: $0.13
 ```
 
+**Watching it work in the warehouse.** `oncall run` prints each step as it starts and each tool call as it happens (`ONCALL_QUIET=1` turns that off). In a second terminal, `uv run oncall warehouse` streams the SQL the run sends to Databricks:
+
+- *PROD READ*: the Diagnostician's read-only queries
+- *SANDBOX*: the `sbx_` schema, its zero-copy clones, the checks
+- *DBT*: models and tests built in the sandbox, with failures in red (e.g. the reproduced `DIVIDE_BY_ZERO`)
+- the `DROP SCHEMA` at the end
+
+Anything written outside the sandbox would show as a red *PROD WRITE*. `--since/--until` replays a past window at no cost, e.g. a recorded eval trial.
+
 The report in `data/reports/<id>.md` is what the on-call engineer reads. It covers what broke, the root cause with evidence, how the sandbox reproduced it, each fix with its test results and diff, similar past incidents, what to do now, and the cost per agent. Every incident is also a row in `beacon.ops.oncall_incidents`.
 
 On a real failure, `oncall watch` polls `beacon.ops.dq_results` and the watched jobs every 5 minutes. `oncall run --latest` handles the newest failure right away.
