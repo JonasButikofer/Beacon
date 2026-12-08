@@ -24,6 +24,7 @@ MARKETS_SANITY_WINDOW_DAYS = 30
 # the quarter start and first printed ~30 days after the quarter ends (~120 days
 # after its obs_date), then stays the latest until the next quarter's print
 # (~211 days). 230 adds ~3 weeks for a late BEA release.
+GDP_MAX_LAG_DAYS = 230
 FRED_MAX_LAG_DAYS = {
     "DGS10": 7,
     "DGS2": 7,
@@ -32,7 +33,7 @@ FRED_MAX_LAG_DAYS = {
     "UNRATE": 100,
     "FEDFUNDS": 100,
     "UMCSENT": 100,
-    "GDP": 120,
+    "GDP": GDP_MAX_LAG_DAYS,
 }
 
 # news_raw: hours since the newest published article. Weekends are slow.
