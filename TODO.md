@@ -1,0 +1,1 @@
+I want to manually go into each of the gold tables and document what each table is what why it is there. I want to also start getting some row level information in there so that I can have better lavender. and MCP access. 

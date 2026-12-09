@@ -1,6 +1,7 @@
 # Beacon
 
 > README is a work in progress. Only the data inventory is filled in so far.
+> For how the whole repo fits together (diagrams, reading order, data engineering notes), see [docs/architecture_guide.md](docs/architecture_guide.md).
 
 ## Data Sources
 
