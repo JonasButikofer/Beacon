@@ -143,8 +143,6 @@ The warehouse handled the volume without trouble. The limits it exposed are in m
 
 ## What I learned
 
-<!-- INTERVIEW: replace or edit this section in your own words after we talk. Everything below is from the repo; the personal reflection is yours. -->
-
 Most of what I learned came from things breaking. A few of them:
 
 - Serverless compute does not allow `trigger(processingTime=...)`. It fails with `INFINITE_STREAMING_TRIGGER_NOT_SUPPORTED`, so the live demo loops short `availableNow` batches instead. That is also why the scheduled loader was built that way in the first place, and I only understood it today.
@@ -154,8 +152,6 @@ Most of what I learned came from things breaking. A few of them:
 - An agent that can write needs guardrails written in code. The first `oncall` demo pushed real draft PRs by accident, because the approval setting was read at the wrong time. It is now checked where the push happens.
 
 The hardest part was getting started. Databricks was a new platform, and Spark came with it: I had to learn how distributed computing works before the jobs made sense. The second hardest was getting the agents to behave the way I wanted.
-
-<!-- INTERVIEW: still open: what surprised you about Databricks compared with Snowflake? -->
 
 If I started over, I would look for more data sources to enrich what I have, so I can corroborate it against something else. On the architecture side, I would make the streaming path clearer and look for better ways to do it.
 
