@@ -44,5 +44,8 @@ def chat_model(model: str, effort: str = "medium", max_tokens: int = 16000):
 
 
 def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float:
-    p_in, p_out = C.PRICES.get(model, (0.0, 0.0))
+    if model not in C.PRICES:
+        # A $0 price would also turn off the per-incident budget guardrail, so refuse instead.
+        raise ValueError(f"No price for model {model!r}. Add it to PRICES in config.py before using it.")
+    p_in, p_out = C.PRICES[model]
     return (tokens_in * p_in + tokens_out * p_out) / 1_000_000

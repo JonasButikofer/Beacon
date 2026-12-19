@@ -34,22 +34,23 @@ Graded against the IS 590 group presentation rubric (Fall 2026). Points in brack
     #2-#5 by accident; all closed, branches deleted.
   - incident ids were per-minute; two runs in one minute collided
   - `oncall run` crashed printing ⏸ on the Windows console
-- [ ] **Non-Anthropic agent experiment** (planned). First make
-  `llm.cost_usd()` fail on a model missing from `PRICES`: today it returns $0,
-  which also disables the $3 budget guardrail. `chat_model()` hardcodes
+- [ ] **Non-Anthropic agent experiment** (planned). `llm.cost_usd()` now
+  raises on a model missing from `PRICES` (2026-12-18; it used to return $0,
+  which also disabled the $3 budget guardrail), so add the price first. `chat_model()` hardcodes
   `ChatAnthropic` + `effort`. Swap one agent via `ONCALL_<AGENT>_MODEL` and
   compare with `oncall eval`. The Dev agent is 2/3 of LLM cost; Sandbox is ~1%.
 - [ ] Re-run `oncall eval` once, after the new agent (user's call
   2026-12-03). The 2026-12-02 run predates the guardrail wiring; the deck
   should cite a run on the final code. It will also be traced (`eval:<id>`).
-- [ ] **Turn the hitl stub test into a real test.** The no-network approve /
-  reject test lives only in the session scratchpad; add pytest and keep it.
+- [x] **Approval gate is a real test** (2026-12-18): `tests/test_approval_gate.py`,
+  run with `uv run --group dev pytest tests`. Approve pushes, reject pushes
+  nothing even with no env var at resume, env can add approval but not remove it.
 - [x] Commit `oncall/` (5a9e138, 6af992a on feature/oncall-agents; not pushed).
 - [ ] Minor cleanup: 31 KB of old `.sandboxes/` dirs and branch
   `oncall/inc-20261125-2338-gdp/fix-1`. (`seed/*` branches are rebuilt by
   every seed run; no stray `sbx_*` schemas as of 2026-12-03.)
-- [ ] `oncall run <path>` only works from `oncall/`. Resolve the path from
-  anywhere, or add `--latest-seed`. You hit this during the first demo.
+- [x] `oncall run <path>` works from any directory (2026-12-18): tries the path
+  as given, then under `oncall/`, then `data/incidents/<name>`.
 - [ ] Merge or PR `feature/oncall-agents` into master when it's final (it also
   carries the beacon_daily dashboard-refresh change, 62394b4).
 

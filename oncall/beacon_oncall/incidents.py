@@ -74,8 +74,17 @@ def save(incident: dict, path: Path | None = None) -> Path:
     return path
 
 
+def resolve(path: str | Path) -> Path:
+    """The incident file as given, else relative to oncall/ (where `oncall seed` prints it from)."""
+    p = Path(path)
+    for cand in (p, C.ONCALL_DIR / p, C.DATA_DIR / "incidents" / p.name):
+        if cand.is_file():
+            return cand
+    raise FileNotFoundError(f"No incident file {path!s} (tried as given, under oncall/, and in {C.DATA_DIR / 'incidents'})")
+
+
 def load(path: str | Path) -> dict:
-    inc = json.loads(Path(path).read_text())
+    inc = json.loads(resolve(path).read_text())
     # A fixture can be replayed many times; give each replay its own id.
     inc["incident_id"] = new_incident_id(inc.get("incident_id", "").split("-")[-1])
     inc["detected_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
