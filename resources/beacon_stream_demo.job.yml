@@ -1,0 +1,63 @@
+# Live-streaming demo: the Finnhub consumer and a continuous Auto Loader run side by side,
+# so rows land in beacon.bronze.quotes_raw within seconds. Manual only (no schedule).
+#
+#   databricks bundle run beacon_stream_demo -t dev
+#   databricks bundle run beacon_stream_demo -t dev --params max_runtime_seconds=300
+#
+# Defaults to crypto (BINANCE:*), which trades 24/7; the ETF watchlist is silent outside
+# US market hours. Pass --params symbols=SPY,QQQ during market hours for the real thing.
+#
+# Why two tasks and not one: the consumer is a plain Python WebSocket client (needs the
+# websocket-client package), the loader is Spark. Both run at once; Auto Loader's checkpoint
+# is shared with beacon_quotes_loader, which is paused unless intraday_schedule=UNPAUSED.
+resources:
+  jobs:
+    beacon_stream_demo:
+      name: beacon_stream_demo
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+
+      parameters:
+        - name: symbols
+          default: "BINANCE:BTCUSDT,BINANCE:ETHUSDT"
+        - name: max_runtime_seconds
+          default: "1800"
+        - name: flush_seconds
+          default: "5"
+        - name: interval_seconds
+          default: "5"
+
+      environments:
+        - environment_key: finnhub
+          spec:
+            environment_version: "4"
+            dependencies:
+              - websocket-client
+        - environment_key: default
+          spec:
+            environment_version: "4"
+
+      tasks:
+        - task_key: finnhub_consumer
+          environment_key: finnhub
+          spark_python_task:
+            python_file: ../ingest/stream_finnhub_consumer.py
+            parameters:
+              - "--symbols"
+              - "{{job.parameters.symbols}}"
+              - "--max-runtime-seconds"
+              - "{{job.parameters.max_runtime_seconds}}"
+              - "--flush-seconds"
+              - "{{job.parameters.flush_seconds}}"
+
+        # Runs alongside the consumer (no depends_on). Same runtime cap; it starts a little
+        # later, so it also stops a little later and picks up the last landing file.
+        - task_key: finnhub_autoloader_continuous
+          environment_key: default
+          spark_python_task:
+            python_file: ../ingest/stream_finnhub_autoloader.py
+            parameters:
+              - "--interval-seconds"
+              - "{{job.parameters.interval_seconds}}"
+              - "--max-runtime-seconds"
+              - "{{job.parameters.max_runtime_seconds}}"

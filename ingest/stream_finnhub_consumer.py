@@ -13,6 +13,8 @@
 #   --max-runtime-seconds N   stop cleanly after N seconds (0 = run forever)
 #   --symbols A,B             override the watchlist, e.g. BINANCE:BTCUSDT to get
 #                             trades outside US market hours (crypto trades 24/7)
+#   --flush-seconds N         write a landing file every N seconds (default 30); the
+#                             demo job uses 5 so rows reach the table within seconds
 from databricks.sdk.runtime import dbutils
 import argparse
 import json
@@ -24,6 +26,7 @@ import websocket
 parser = argparse.ArgumentParser()
 parser.add_argument("--max-runtime-seconds", type=int, default=0)
 parser.add_argument("--symbols", default="")
+parser.add_argument("--flush-seconds", type=int, default=30)
 args, _ = parser.parse_known_args()  # tolerate notebook-kernel argv
 
 FINNHUB_TOKEN = dbutils.secrets.get("beacon", "finnhub_token")
@@ -32,7 +35,7 @@ WATCHLIST = ["SPY", "QQQ", "DIA", "IWM", "XLF", "XLE", "XLK", "XLU", "TLT"]
 if args.symbols:
     WATCHLIST = [s.strip() for s in args.symbols.split(",") if s.strip()]
 
-FLUSH_INTERVAL_SECONDS = 30
+FLUSH_INTERVAL_SECONDS = args.flush_seconds
 FLUSH_MAX_MESSAGES = 500
 
 _buffer = []
