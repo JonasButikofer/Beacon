@@ -1,0 +1,23 @@
+[project]
+name = "beacon-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for the Beacon warehouse (beacon.gold and friends)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "databricks-sql-connector>=4.0",
+    "mcp>=2.3.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+beacon-mcp = "beacon_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.9.24,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

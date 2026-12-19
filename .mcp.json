@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "beacon": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "mcp", "beacon-mcp"]
+    }
+  }
+}
