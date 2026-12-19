@@ -1,0 +1,521 @@
+{
+ "spent_usd": 6.4458,
+ "items": [
+  {
+   "what": "DROP SCHEMA IF EXISTS beacon.lt_a_1x CASCADE",
+   "usd": 0.0005
+  },
+  {
+   "what": "CREATE SCHEMA beacon.lt_a_1x",
+   "usd": 0.0006
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1x.markets_raw SHALLOW CLONE beacon",
+   "usd": 0.0087
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1x.markets_raw",
+   "usd": 0.0009
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1x.macro_raw SHALLOW CLONE beacon.b",
+   "usd": 0.0038
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1x.macro_raw",
+   "usd": 0.0006
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1x.quotes_raw SHALLOW CLONE beacon.",
+   "usd": 0.0035
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1x.quotes_raw",
+   "usd": 0.0005
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1x.tickers_raw SHALLOW CLONE beacon",
+   "usd": 0.0039
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1x.tickers_raw",
+   "usd": 0.001
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1x.tickers_universe SHALLOW CLONE b",
+   "usd": 0.0037
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1x.tickers_universe",
+   "usd": 0.0004
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1x.company_prices_raw SHALLOW CLONE",
+   "usd": 0.0039
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1x.company_prices_raw",
+   "usd": 0.0005
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1x.etf_holdings_raw SHALLOW CLONE b",
+   "usd": 0.0033
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1x.etf_holdings_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "dbt seed seed 1x",
+   "usd": 0.0388
+  },
+  {
+   "what": "dbt run full 1x",
+   "usd": 0.0879
+  },
+  {
+   "what": "dbt run rerun 1x",
+   "usd": 0.0652
+  },
+  {
+   "what": "dbt test test 1x",
+   "usd": 0.0614
+  },
+  {
+   "what": "DROP SCHEMA IF EXISTS beacon.lt_a_10x CASCADE",
+   "usd": 0.0004
+  },
+  {
+   "what": "CREATE SCHEMA beacon.lt_a_10x",
+   "usd": 0.0005
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.markets_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_10x.markets_raw LIKE beacon.bronze.",
+   "usd": 0.0018
+  },
+  {
+   "what": "fill markets_raw",
+   "usd": 0.002
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_10x.markets_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_10x.macro_raw SHALLOW CLONE beacon.",
+   "usd": 0.0033
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_10x.macro_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.quotes_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_10x.quotes_raw LIKE beacon.bronze.q",
+   "usd": 0.0017
+  },
+  {
+   "what": "fill quotes_raw",
+   "usd": 0.002
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_10x.quotes_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_10x.tickers_raw SHALLOW CLONE beaco",
+   "usd": 0.0027
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_10x.tickers_raw",
+   "usd": 0.0007
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_10x.tickers_universe SHALLOW CLONE ",
+   "usd": 0.003
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_10x.tickers_universe",
+   "usd": 0.0004
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.company_prices_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_10x.company_prices_raw LIKE beacon.",
+   "usd": 0.0016
+  },
+  {
+   "what": "fill company_prices_raw",
+   "usd": 0.0031
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_10x.company_prices_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_10x.etf_holdings_raw SHALLOW CLONE ",
+   "usd": 0.0027
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_10x.etf_holdings_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "dbt seed seed 10x",
+   "usd": 0.0281
+  },
+  {
+   "what": "dbt run full 10x",
+   "usd": 0.0909
+  },
+  {
+   "what": "dbt run rerun 10x",
+   "usd": 0.0576
+  },
+  {
+   "what": "dbt test test 10x",
+   "usd": 0.0659
+  },
+  {
+   "what": "DROP SCHEMA IF EXISTS beacon.lt_a_100x CASCADE",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE SCHEMA beacon.lt_a_100x",
+   "usd": 0.0004
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.markets_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_100x.markets_raw LIKE beacon.bronze",
+   "usd": 0.0018
+  },
+  {
+   "what": "fill markets_raw",
+   "usd": 0.0028
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.markets_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_100x.macro_raw SHALLOW CLONE beacon",
+   "usd": 0.0035
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.macro_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.quotes_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_100x.quotes_raw LIKE beacon.bronze.",
+   "usd": 0.0015
+  },
+  {
+   "what": "fill quotes_raw",
+   "usd": 0.0048
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.quotes_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_100x.tickers_raw SHALLOW CLONE beac",
+   "usd": 0.0028
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.tickers_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_100x.tickers_universe SHALLOW CLONE",
+   "usd": 0.0026
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.tickers_universe",
+   "usd": 0.0003
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.company_prices_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_100x.company_prices_raw LIKE beacon",
+   "usd": 0.0015
+  },
+  {
+   "what": "fill company_prices_raw",
+   "usd": 0.0127
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.company_prices_raw",
+   "usd": 0.0005
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_100x.etf_holdings_raw SHALLOW CLONE",
+   "usd": 0.0027
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.etf_holdings_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "dbt seed seed 100x",
+   "usd": 0.0289
+  },
+  {
+   "what": "dbt run full 100x",
+   "usd": 0.1451
+  },
+  {
+   "what": "dbt run rerun 100x",
+   "usd": 0.1179
+  },
+  {
+   "what": "dbt test test 100x",
+   "usd": 0.0651
+  },
+  {
+   "what": "DROP SCHEMA IF EXISTS beacon.lt_a_1000x CASCADE",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE SCHEMA beacon.lt_a_1000x",
+   "usd": 0.0004
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.markets_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1000x.markets_raw LIKE beacon.bronz",
+   "usd": 0.0016
+  },
+  {
+   "what": "fill markets_raw",
+   "usd": 0.0144
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.markets_raw",
+   "usd": 0.0005
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1000x.macro_raw SHALLOW CLONE beaco",
+   "usd": 0.003
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.macro_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.quotes_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1000x.quotes_raw LIKE beacon.bronze",
+   "usd": 0.0013
+  },
+  {
+   "what": "fill quotes_raw",
+   "usd": 0.0333
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.quotes_raw",
+   "usd": 0.0007
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1000x.tickers_raw SHALLOW CLONE bea",
+   "usd": 0.0027
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.tickers_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1000x.tickers_universe SHALLOW CLON",
+   "usd": 0.0029
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.tickers_universe",
+   "usd": 0.0003
+  },
+  {
+   "what": "DESCRIBE TABLE beacon.bronze.company_prices_raw",
+   "usd": 0.0003
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1000x.company_prices_raw LIKE beaco",
+   "usd": 0.0015
+  },
+  {
+   "what": "fill company_prices_raw",
+   "usd": 0.1196
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.company_prices_raw",
+   "usd": 0.0006
+  },
+  {
+   "what": "CREATE TABLE beacon.lt_a_1000x.etf_holdings_raw SHALLOW CLON",
+   "usd": 0.0029
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.etf_holdings_raw",
+   "usd": 0.0004
+  },
+  {
+   "what": "dbt seed seed 1000x",
+   "usd": 0.0269
+  },
+  {
+   "what": "dbt run full 1000x",
+   "usd": 0.9452
+  },
+  {
+   "what": "dbt run rerun 1000x",
+   "usd": 1.3964
+  },
+  {
+   "what": "dbt test test 1000x",
+   "usd": 0.1213
+  },
+  {
+   "what": "CREATE VOLUME IF NOT EXISTS beacon.lt_a_100x.landing",
+   "usd": 0.0008
+  },
+  {
+   "what": "CREATE VOLUME IF NOT EXISTS beacon.lt_a_100x.ckpt",
+   "usd": 0.0005
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.quotes_raw",
+   "usd": 0.0013
+  },
+  {
+   "what": "generate files",
+   "usd": 0.0302
+  },
+  {
+   "what": "CREATE TABLE IF NOT EXISTS beacon.lt_a_100x.quotes_stream (s",
+   "usd": 0.0023
+  },
+  {
+   "what": "autoloader lt_a_100x",
+   "usd": 0.0225
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_100x.quotes_stream",
+   "usd": 0.001
+  },
+  {
+   "what": "SELECT DISTINCT symbol FROM beacon.lt_a_1000x.mart_market_da",
+   "usd": 0.0022
+  },
+  {
+   "what": "concurrency 1",
+   "usd": 0.0064
+  },
+  {
+   "what": "concurrency 5",
+   "usd": 0.0049
+  },
+  {
+   "what": "concurrency 10",
+   "usd": 0.0052
+  },
+  {
+   "what": "concurrency 25",
+   "usd": 0.0097
+  },
+  {
+   "what": "SELECT DISTINCT symbol FROM beacon.lt_a_1000x.mart_market_da",
+   "usd": 0.0019
+  },
+  {
+   "what": "concurrency 1",
+   "usd": 0.008
+  },
+  {
+   "what": "concurrency 5",
+   "usd": 0.0075
+  },
+  {
+   "what": "concurrency 10",
+   "usd": 0.0092
+  },
+  {
+   "what": "concurrency 25",
+   "usd": 0.0194
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.mart_market_daily",
+   "usd": 0.0004
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.mart_intraday_bars",
+   "usd": 0.0008
+  },
+  {
+   "what": "SELECT count(*) FROM beacon.lt_a_1000x.stg_markets",
+   "usd": 0.0009
+  },
+  {
+   "what": "SELECT symbol, max(obs_date) AS last_day, avg(daily_return) ",
+   "usd": 0.0004
+  },
+  {
+   "what": "SELECT symbol, count(*), avg(daily_return) FROM beacon.lt_a_",
+   "usd": 0.0008
+  },
+  {
+   "what": "SELECT DISTINCT symbol FROM beacon.lt_a_1000x.mart_market_da",
+   "usd": 0.0003
+  },
+  {
+   "what": "concurrency 50",
+   "usd": 0.0345
+  },
+  {
+   "what": "SELECT DISTINCT symbol FROM beacon.lt_a_1000x.mart_market_da",
+   "usd": 0.0011
+  },
+  {
+   "what": "concurrency 25",
+   "usd": 0.0367
+  },
+  {
+   "what": "concurrency 50",
+   "usd": 0.055
+  },
+  {
+   "what": "dbt run full 1000x",
+   "usd": 2.3803
+  },
+  {
+   "what": "SELECT DISTINCT symbol FROM beacon.lt_a_1000x.mart_market_da",
+   "usd": 0.0028
+  },
+  {
+   "what": "concurrency 25",
+   "usd": 0.06
+  },
+  {
+   "what": "concurrency 50",
+   "usd": 0.1025
+  }
+ ]
+}

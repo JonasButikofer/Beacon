@@ -1,0 +1,1047 @@
+{
+ "setup": {
+  "schema": "lt_a_1000x",
+  "rows": {
+   "markets_raw": 63771000,
+   "macro_raw": 45259,
+   "quotes_raw": 248716000,
+   "tickers_raw": 9,
+   "tickers_universe": 109637,
+   "company_prices_raw": 593893000,
+   "etf_holdings_raw": 1302
+  },
+  "seconds": 192.0
+ },
+ "dbt": [
+  {
+   "verb": "seed",
+   "label": "seed",
+   "wall_seconds": 27.6,
+   "returncode": 0,
+   "nodes": [
+    {
+     "node": "dim_indicator",
+     "kind": "seed",
+     "status": "success",
+     "seconds": 3.42
+    }
+   ],
+   "tail": "21:52:18  Running with dbt=1.10.19\n21:52:23  Registered adapter: databricks=1.10.19\n21:52:25  Unable to do partial parsing because saved manifest not found. Starting full parse.\n21:52:31  Found 17 models, 1 seed, 86 data tests, 1 snapshot, 7 sources, 838 macros\n21:52:31  \n21:52:31  Concurrency: 4 threads (target='sandbox')\n21:52:31  \n21:52:33  1 of 1 START seed file lt_a_1000x.dim_indicator ................................ [RUN]\n21:52:33  [WARNING]: Use revamped materializations based on separating create and insert.  This allows more performant column comments, as well as new column features.\nYou may opt into the new behavior sooner by setting `flags.use_materialization_v2` to `True` in `dbt_project.yml`.\nVisit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.\n21:52:37  1 of 1 OK loaded seed file lt_a_1000x.dim_indicator ............................ [INSERT 8 in 3.42s]\n21:52:37  \n21:52:37  Finished running 1 seed in 0 hours 0 minutes and 6.00 seconds (6.00s).\n21:52:37  \n21:52:37  Completed successfully\n21:52:37  \n21:52:37  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1\n"
+  },
+  {
+   "verb": "run",
+   "label": "full",
+   "wall_seconds": 966.6,
+   "returncode": 0,
+   "nodes": [
+    {
+     "node": "stg_macro",
+     "kind": "model",
+     "status": "success",
+     "seconds": 7.52
+    },
+    {
+     "node": "stg_etf_holdings",
+     "kind": "model",
+     "status": "success",
+     "seconds": 13.88
+    },
+    {
+     "node": "int_macro_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 10.39
+    },
+    {
+     "node": "stg_markets",
+     "kind": "model",
+     "status": "success",
+     "seconds": 182.98
+    },
+    {
+     "node": "dim_symbol",
+     "kind": "model",
+     "status": "success",
+     "seconds": 15.37
+    },
+    {
+     "node": "dim_date",
+     "kind": "model",
+     "status": "success",
+     "seconds": 18.01
+    },
+    {
+     "node": "mart_sector_relative_strength",
+     "kind": "model",
+     "status": "success",
+     "seconds": 39.61
+    },
+    {
+     "node": "mart_market_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 62.34
+    },
+    {
+     "node": "mart_macro_market_signals",
+     "kind": "model",
+     "status": "success",
+     "seconds": 55.67
+    },
+    {
+     "node": "stg_trades",
+     "kind": "model",
+     "status": "success",
+     "seconds": 713.49
+    },
+    {
+     "node": "stg_company_prices",
+     "kind": "model",
+     "status": "success",
+     "seconds": 724.75
+    },
+    {
+     "node": "dim_company",
+     "kind": "model",
+     "status": "success",
+     "seconds": 18.5
+    },
+    {
+     "node": "dim_symbol_hierarchy",
+     "kind": "model",
+     "status": "success",
+     "seconds": 8.92
+    },
+    {
+     "node": "int_symbol_returns",
+     "kind": "model",
+     "status": "success",
+     "seconds": 122.43
+    },
+    {
+     "node": "mart_intraday_bars",
+     "kind": "model",
+     "status": "success",
+     "seconds": 128.4
+    },
+    {
+     "node": "mart_company_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 171.44
+    },
+    {
+     "node": "mart_drilldown_relative_strength",
+     "kind": "model",
+     "status": "success",
+     "seconds": 37.53
+    }
+   ],
+   "tail": "bars ............. [RUN]\n22:05:14  1 of 17 OK created sql table model lt_a_1000x.stg_company_prices ............... [OK in 724.75s]\n22:05:14  13 of 17 START sql table model lt_a_1000x.int_symbol_returns ................... [RUN]\n22:05:14  14 of 17 START sql table model lt_a_1000x.mart_company_daily ................... [RUN]\n22:05:14  15 of 17 START sql table model lt_a_1000x.dim_company .......................... [RUN]\n22:05:33  15 of 17 OK created sql table model lt_a_1000x.dim_company ..................... [OK in 18.50s]\n22:05:33  16 of 17 START sql table model lt_a_1000x.dim_symbol_hierarchy ................. [RUN]\n22:05:42  16 of 17 OK created sql table model lt_a_1000x.dim_symbol_hierarchy ............ [OK in 8.92s]\n22:07:17  13 of 17 OK created sql table model lt_a_1000x.int_symbol_returns .............. [OK in 122.43s]\n22:07:19  12 of 17 OK created sql incremental model lt_a_1000x.mart_intraday_bars ........ [OK in 128.40s]\n22:08:06  14 of 17 OK created sql table model lt_a_1000x.mart_company_daily .............. [OK in 171.44s]\n22:08:06  17 of 17 START sql table model lt_a_1000x.mart_drilldown_relative_strength ..... [RUN]\n22:08:43  17 of 17 OK created sql table model lt_a_1000x.mart_drilldown_relative_strength  [OK in 37.53s]\n22:08:43  \n22:08:43  Finished running 2 incremental models, 15 table models in 0 hours 15 minutes and 36.16 seconds (936.16s).\n22:08:43  \n22:08:43  Completed successfully\n22:08:43  \n22:08:43  Done. PASS=17 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=17\n"
+  },
+  {
+   "verb": "run",
+   "label": "rerun",
+   "wall_seconds": 1428.2,
+   "returncode": 1,
+   "nodes": [
+    {
+     "node": "stg_etf_holdings",
+     "kind": "model",
+     "status": "success",
+     "seconds": 4.88
+    },
+    {
+     "node": "stg_macro",
+     "kind": "model",
+     "status": "success",
+     "seconds": 8.32
+    },
+    {
+     "node": "int_macro_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 7.66
+    },
+    {
+     "node": "stg_trades",
+     "kind": "model",
+     "status": "success",
+     "seconds": 11.34
+    },
+    {
+     "node": "mart_intraday_bars",
+     "kind": "model",
+     "status": "success",
+     "seconds": 22.47
+    },
+    {
+     "node": "stg_markets",
+     "kind": "model",
+     "status": "success",
+     "seconds": 130.85
+    },
+    {
+     "node": "dim_date",
+     "kind": "model",
+     "status": "success",
+     "seconds": 8.24
+    },
+    {
+     "node": "dim_symbol",
+     "kind": "model",
+     "status": "success",
+     "seconds": 8.24
+    },
+    {
+     "node": "mart_sector_relative_strength",
+     "kind": "model",
+     "status": "success",
+     "seconds": 5.08
+    },
+    {
+     "node": "mart_market_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 29.87
+    },
+    {
+     "node": "stg_company_prices",
+     "kind": "model",
+     "status": "error",
+     "seconds": 1398.5
+    },
+    {
+     "node": "mart_macro_market_signals",
+     "kind": "model",
+     "status": "error",
+     "seconds": 1237.94
+    },
+    {
+     "node": "int_symbol_returns",
+     "kind": "model",
+     "status": "skipped",
+     "seconds": 0
+    },
+    {
+     "node": "dim_company",
+     "kind": "model",
+     "status": "skipped",
+     "seconds": 0
+    },
+    {
+     "node": "mart_company_daily",
+     "kind": "model",
+     "status": "skipped",
+     "seconds": 0
+    },
+    {
+     "node": "dim_symbol_hierarchy",
+     "kind": "model",
+     "status": "skipped",
+     "seconds": 0
+    },
+    {
+     "node": "mart_drilldown_relative_strength",
+     "kind": "model",
+     "status": "skipped",
+     "seconds": 0
+    }
+   ],
+   "tail": "lt_a_1000x.mart_drilldown_relative_strength ............. [SKIP]\n22:32:30  \n22:32:30  Finished running 2 incremental models, 15 table models in 0 hours 23 minutes and 21.51 seconds (1401.51s).\n22:32:32  \n22:32:32  Completed with 2 errors, 0 partial successes, and 0 warnings:\n22:32:32  \n22:32:32  Failure in model stg_company_prices (models\\staging\\stg_company_prices.sql)\n22:32:32    Database Error in model stg_company_prices (models\\staging\\stg_company_prices.sql)\n  Error during request to server. Retry request would exceed Retry policy max retry duration of 900.0 seconds\n  compiled code at C:\\code\\beacon\\loadtest\\work\\target_1000_rerun\\run\\beacon\\models\\staging\\stg_company_prices.sql\n22:32:32  \n22:32:32    compiled code at C:\\code\\beacon\\loadtest\\work\\target_1000_rerun\\compiled\\beacon\\models\\staging\\stg_company_prices.sql\n22:32:32  \n22:32:32  Failure in model mart_macro_market_signals (models\\marts\\mart_macro_market_signals.sql)\n22:32:32    Database Error in model mart_macro_market_signals (models\\marts\\mart_macro_market_signals.sql)\n  Error during request to server. Retry request would exceed Retry policy max retry duration of 900.0 seconds\n  compiled code at C:\\code\\beacon\\loadtest\\work\\target_1000_rerun\\run\\beacon\\models\\marts\\mart_macro_market_signals.sql\n22:32:32  \n22:32:32    compiled code at C:\\code\\beacon\\loadtest\\work\\target_1000_rerun\\compiled\\beacon\\models\\marts\\mart_macro_market_signals.sql\n22:32:32  \n22:32:32  Done. PASS=10 WARN=0 ERROR=2 SKIP=5 NO-OP=0 TOTAL=17\n"
+  }
+ ],
+ "dbt_test": {
+  "verb": "test",
+  "label": "test",
+  "wall_seconds": 124.0,
+  "returncode": 1,
+  "nodes": [
+   {
+    "node": "accepted_values_dim_indicator_frequency__daily__monthly__quarterly",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.98
+   },
+   {
+    "node": "accepted_values_dim_symbol_role__broad_market__sector__size__bond",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.98
+   },
+   {
+    "node": "accepted_values_dim_indicator_category__inflation__labor__rates__growth__sentiment",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.99
+   },
+   {
+    "node": "accepted_values_dim_symbol_hierarchy_level__False__1__2",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.99
+   },
+   {
+    "node": "accepted_values_mart_macro_market_signals_fed_regime__hiking__cutting__holding",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.31
+   },
+   {
+    "node": "accepted_values_mart_macro_market_signals_inflation_trend__rising__falling__stable",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.31
+   },
+   {
+    "node": "accepted_values_mart_company_daily_cross_signal__golden_cross__death_cross",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.32
+   },
+   {
+    "node": "accepted_values_mart_intraday_bars_bar_minutes__False__1__5",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.31
+   },
+   {
+    "node": "dbt_utils_accepted_range_mart_company_daily_drawdown__0___1",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.39
+   },
+   {
+    "node": "dbt_utils_accepted_range_int_macro_daily_days_since_obs__0",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.56
+   },
+   {
+    "node": "accepted_values_stg_etf_holdings_etf_symbol__XLK__XLF__XLE__XLU",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.76
+   },
+   {
+    "node": "accepted_values_mart_market_daily_cross_signal__golden_cross__death_cross",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.76
+   },
+   {
+    "node": "dbt_utils_accepted_range_mart_company_daily_vol_20d_ann__0",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.81
+   },
+   {
+    "node": "dbt_utils_accepted_range_mart_drilldown_relative_strength_rank_1m__1",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.79
+   },
+   {
+    "node": "dbt_utils_accepted_range_mart_market_daily_vol_20d_ann__0",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.53
+   },
+   {
+    "node": "dbt_utils_accepted_range_mart_market_daily_drawdown__0___1",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.54
+   },
+   {
+    "node": "dbt_utils_accepted_range_mart_sector_relative_strength_rank_1m__6__1",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.31
+   },
+   {
+    "node": "dbt_utils_accepted_range_stg_etf_holdings_weight__1__0",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.76
+   },
+   {
+    "node": "dbt_utils_accepted_range_stg_company_prices_adj_close__False__0",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.78
+   },
+   {
+    "node": "dbt_utils_accepted_range_stg_markets_adj_close__False__0",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.76
+   },
+   {
+    "node": "dbt_utils_accepted_range_stg_trades_price__False__0",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.26
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_dim_symbol_hierarchy_parent_symbol__child_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.39
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_int_macro_daily_date_day__series_id",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.39
+   },
+   {
+    "node": "dbt_utils_expression_is_true_mart_intraday_bars_low_open_and_low_close_and_high_open_and_high_close",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.81
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_mart_drilldown_relative_strength_parent_symbol__child_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.4
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_mart_intraday_bars_symbol__bar_minutes__bar_start",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 8.8
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_mart_macro_market_signals_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 10.25
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_mart_sector_relative_strength_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.36
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_mart_market_daily_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 7.87
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_stg_etf_holdings_etf_symbol__as_of_date__position",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.18
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_stg_macro_series_id__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.14
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_stg_markets_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 7.11
+   },
+   {
+    "node": "not_null_dim_company_sector_etf",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.25
+   },
+   {
+    "node": "not_null_dim_company_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.05
+   },
+   {
+    "node": "not_null_dim_date_date_day",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.18
+   },
+   {
+    "node": "not_null_dim_indicator_series_id",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.21
+   },
+   {
+    "node": "not_null_dim_symbol_hierarchy_child_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.13
+   },
+   {
+    "node": "not_null_dim_symbol_hierarchy_parent_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.18
+   },
+   {
+    "node": "not_null_dim_symbol_role",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.29
+   },
+   {
+    "node": "not_null_dim_symbol_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.27
+   },
+   {
+    "node": "not_null_int_macro_daily_date_day",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.22
+   },
+   {
+    "node": "not_null_int_macro_daily_series_id",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.16
+   },
+   {
+    "node": "not_null_int_macro_daily_value",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.11
+   },
+   {
+    "node": "not_null_int_symbol_returns_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.23
+   },
+   {
+    "node": "not_null_int_symbol_returns_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.18
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_mart_company_daily_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 43.45
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_int_symbol_returns_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 45.2
+   },
+   {
+    "node": "not_null_mart_company_daily_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.29
+   },
+   {
+    "node": "not_null_mart_company_daily_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.26
+   },
+   {
+    "node": "not_null_mart_drilldown_relative_strength_child_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.19
+   },
+   {
+    "node": "not_null_mart_drilldown_relative_strength_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.63
+   },
+   {
+    "node": "not_null_mart_drilldown_relative_strength_parent_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.3
+   },
+   {
+    "node": "dbt_utils_unique_combination_of_columns_stg_company_prices_symbol__obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 33.58
+   },
+   {
+    "node": "not_null_mart_intraday_bars_bar_start",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.35
+   },
+   {
+    "node": "not_null_mart_intraday_bars_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.51
+   },
+   {
+    "node": "not_null_mart_macro_market_signals_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.68
+   },
+   {
+    "node": "not_null_mart_macro_market_signals_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.13
+   },
+   {
+    "node": "not_null_mart_market_daily_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.3
+   },
+   {
+    "node": "not_null_mart_market_daily_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.78
+   },
+   {
+    "node": "not_null_mart_sector_relative_strength_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.59
+   },
+   {
+    "node": "not_null_mart_sector_relative_strength_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.77
+   },
+   {
+    "node": "not_null_stg_company_prices_adj_close",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.28
+   },
+   {
+    "node": "not_null_stg_company_prices_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.66
+   },
+   {
+    "node": "not_null_stg_company_prices_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.02
+   },
+   {
+    "node": "not_null_stg_etf_holdings_as_of_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.81
+   },
+   {
+    "node": "not_null_stg_etf_holdings_etf_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.81
+   },
+   {
+    "node": "not_null_stg_etf_holdings_position",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.6
+   },
+   {
+    "node": "not_null_stg_macro_series_id",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.7
+   },
+   {
+    "node": "not_null_stg_macro_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.7
+   },
+   {
+    "node": "not_null_stg_etf_holdings_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.21
+   },
+   {
+    "node": "not_null_stg_macro_value",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.25
+   },
+   {
+    "node": "not_null_stg_markets_obs_date",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.33
+   },
+   {
+    "node": "not_null_stg_markets_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.79
+   },
+   {
+    "node": "not_null_stg_trades_price",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.53
+   },
+   {
+    "node": "not_null_stg_markets_adj_close",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 2.48
+   },
+   {
+    "node": "not_null_stg_trades_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.14
+   },
+   {
+    "node": "not_null_stg_trades_trade_key",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.63
+   },
+   {
+    "node": "not_null_stg_trades_trade_ts",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.8
+   },
+   {
+    "node": "relationships_stg_macro_series_id__series_id__ref_dim_indicator_",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.58
+   },
+   {
+    "node": "relationships_stg_company_prices_symbol__symbol__ref_dim_company_",
+    "kind": "test",
+    "status": "fail",
+    "seconds": 2.09
+   },
+   {
+    "node": "unique_dim_company_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.37
+   },
+   {
+    "node": "unique_dim_date_date_day",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.63
+   },
+   {
+    "node": "relationships_stg_markets_symbol__symbol__ref_dim_symbol_",
+    "kind": "test",
+    "status": "fail",
+    "seconds": 2.36
+   },
+   {
+    "node": "unique_dim_indicator_series_id",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.7
+   },
+   {
+    "node": "unique_dim_symbol_symbol",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 1.23
+   },
+   {
+    "node": "unique_stg_trades_trade_key",
+    "kind": "test",
+    "status": "pass",
+    "seconds": 34.74
+   }
+  ],
+  "tail": "........................ [RUN]\n22:34:01  81 of 86 FAIL 63707229 relationships_stg_markets_symbol__symbol__ref_dim_symbol_  [FAIL 63707229 in 2.36s]\n22:34:01  84 of 86 PASS unique_dim_indicator_series_id ................................... [PASS in 1.70s]\n22:34:01  85 of 86 PASS unique_dim_symbol_symbol ......................................... [PASS in 1.23s]\n22:34:35  86 of 86 PASS unique_stg_trades_trade_key ...................................... [PASS in 34.74s]\n22:34:35  \n22:34:35  Finished running 86 data tests in 0 hours 1 minutes and 46.17 seconds (106.17s).\n22:34:36  \n22:34:36  Completed with 2 errors, 0 partial successes, and 0 warnings:\n22:34:36  \n22:34:36  Failure in test relationships_stg_company_prices_symbol__symbol__ref_dim_company_ (models\\staging\\_staging.yml)\n22:34:36    Got 593299107 results, configured to fail if != 0\n22:34:36  \n22:34:36    compiled code at C:\\code\\beacon\\loadtest\\work\\target_1000_test\\compiled\\beacon\\models\\staging\\_staging.yml\\relationships_stg_company_pric_0ce69f18a03500715ece7f4d58a18d70.sql\n22:34:36  \n22:34:36  Failure in test relationships_stg_markets_symbol__symbol__ref_dim_symbol_ (models\\staging\\_staging.yml)\n22:34:36    Got 63707229 results, configured to fail if != 0\n22:34:36  \n22:34:36    compiled code at C:\\code\\beacon\\loadtest\\work\\target_1000_test\\compiled\\beacon\\models\\staging\\_staging.yml\\relationships_stg_markets_symbol__symbol__ref_dim_symbol_.sql\n22:34:36  \n22:34:36  Done. PASS=84 WARN=0 ERROR=2 SKIP=0 NO-OP=0 TOTAL=86\n",
+  "status_counts": {
+   "pass": 84,
+   "fail": 2
+  }
+ },
+ "concurrency_invalid_cached_run": {
+  "1": {
+   "queries": 10,
+   "errors": 0,
+   "wall_seconds": 6.6,
+   "qps": 1.52,
+   "p50": 0.47,
+   "p95": 1.06,
+   "max": 1.51,
+   "clusters": 1,
+   "size": "2X-Small"
+  },
+  "5": {
+   "queries": 50,
+   "errors": 0,
+   "wall_seconds": 5.0,
+   "qps": 10.02,
+   "p50": 0.3,
+   "p95": 0.56,
+   "max": 0.64,
+   "clusters": 1,
+   "size": "2X-Small"
+  },
+  "10": {
+   "queries": 100,
+   "errors": 0,
+   "wall_seconds": 5.3,
+   "qps": 18.97,
+   "p50": 0.28,
+   "p95": 0.63,
+   "max": 0.73,
+   "clusters": 1,
+   "size": "2X-Small"
+  },
+  "25": {
+   "queries": 250,
+   "errors": 0,
+   "wall_seconds": 9.9,
+   "qps": 25.25,
+   "p50": 0.4,
+   "p95": 1.94,
+   "max": 3.36,
+   "clusters": 1,
+   "size": "2X-Small"
+  }
+ },
+ "concurrency_2X-Small_1c": {
+  "1": {
+   "size": "2X-Small",
+   "clusters": 1,
+   "errors": 0,
+   "queries": 10,
+   "wall_seconds": 8.2,
+   "qps": 1.23,
+   "p50": 0.6,
+   "p95": 1.0,
+   "max": 1.57
+  },
+  "5": {
+   "size": "2X-Small",
+   "clusters": 1,
+   "errors": 0,
+   "queries": 50,
+   "wall_seconds": 7.6,
+   "qps": 6.56,
+   "p50": 0.61,
+   "p95": 0.8,
+   "max": 0.92
+  },
+  "10": {
+   "size": "2X-Small",
+   "clusters": 1,
+   "errors": 0,
+   "queries": 100,
+   "wall_seconds": 9.4,
+   "qps": 10.68,
+   "p50": 0.74,
+   "p95": 0.97,
+   "max": 1.25
+  },
+  "25": {
+   "size": "2X-Small",
+   "clusters": 1,
+   "errors": 0,
+   "queries": 250,
+   "wall_seconds": 19.9,
+   "qps": 12.59,
+   "p50": 0.91,
+   "p95": 4.18,
+   "max": 5.17
+  },
+  "50": {
+   "queries": 500,
+   "errors": 0,
+   "wall_seconds": 35.2,
+   "qps": 14.19,
+   "p50": 0.92,
+   "p95": 8.08,
+   "max": 9.47,
+   "clusters": 1,
+   "size": "2X-Small"
+  }
+ },
+ "concurrency_2X-Small_3c": {
+  "25": {
+   "queries": 250,
+   "errors": 0,
+   "wall_seconds": 18.8,
+   "qps": 13.32,
+   "p50": 0.68,
+   "p95": 4.6,
+   "max": 8.07,
+   "clusters": 2,
+   "size": "2X-Small"
+  },
+  "50": {
+   "queries": 500,
+   "errors": 0,
+   "wall_seconds": 18.7,
+   "qps": 26.68,
+   "p50": 0.83,
+   "p95": 4.78,
+   "max": 9.58,
+   "clusters": 3,
+   "size": "2X-Small"
+  }
+ },
+ "dbt_Medium": [
+  {
+   "verb": "run",
+   "label": "full",
+   "wall_seconds": 405.7,
+   "returncode": 0,
+   "nodes": [
+    {
+     "node": "stg_etf_holdings",
+     "kind": "model",
+     "status": "success",
+     "seconds": 8.26
+    },
+    {
+     "node": "stg_macro",
+     "kind": "model",
+     "status": "success",
+     "seconds": 12.3
+    },
+    {
+     "node": "int_macro_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 6.56
+    },
+    {
+     "node": "stg_markets",
+     "kind": "model",
+     "status": "success",
+     "seconds": 103.5
+    },
+    {
+     "node": "dim_date",
+     "kind": "model",
+     "status": "success",
+     "seconds": 5.17
+    },
+    {
+     "node": "dim_symbol",
+     "kind": "model",
+     "status": "success",
+     "seconds": 5.48
+    },
+    {
+     "node": "mart_sector_relative_strength",
+     "kind": "model",
+     "status": "success",
+     "seconds": 8.13
+    },
+    {
+     "node": "mart_market_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 12.41
+    },
+    {
+     "node": "mart_macro_market_signals",
+     "kind": "model",
+     "status": "success",
+     "seconds": 8.46
+    },
+    {
+     "node": "stg_trades",
+     "kind": "model",
+     "status": "success",
+     "seconds": 265.69
+    },
+    {
+     "node": "mart_intraday_bars",
+     "kind": "model",
+     "status": "success",
+     "seconds": 14.04
+    },
+    {
+     "node": "stg_company_prices",
+     "kind": "model",
+     "status": "success",
+     "seconds": 342.62
+    },
+    {
+     "node": "dim_company",
+     "kind": "model",
+     "status": "success",
+     "seconds": 12.81
+    },
+    {
+     "node": "mart_company_daily",
+     "kind": "model",
+     "status": "success",
+     "seconds": 26.33
+    },
+    {
+     "node": "int_symbol_returns",
+     "kind": "model",
+     "status": "success",
+     "seconds": 29.75
+    },
+    {
+     "node": "dim_symbol_hierarchy",
+     "kind": "model",
+     "status": "success",
+     "seconds": 17.78
+    },
+    {
+     "node": "mart_drilldown_relative_strength",
+     "kind": "model",
+     "status": "success",
+     "seconds": 19.91
+    }
+   ],
+   "tail": "ay_bars ............. [RUN]\n23:01:13  12 of 17 OK created sql incremental model lt_a_1000x.mart_intraday_bars ........ [OK in 14.04s]\n23:02:08  1 of 17 OK created sql table model lt_a_1000x.stg_company_prices ............... [OK in 342.62s]\n23:02:08  13 of 17 START sql table model lt_a_1000x.int_symbol_returns ................... [RUN]\n23:02:08  14 of 17 START sql table model lt_a_1000x.mart_company_daily ................... [RUN]\n23:02:08  15 of 17 START sql table model lt_a_1000x.dim_company .......................... [RUN]\n23:02:20  15 of 17 OK created sql table model lt_a_1000x.dim_company ..................... [OK in 12.81s]\n23:02:20  16 of 17 START sql table model lt_a_1000x.dim_symbol_hierarchy ................. [RUN]\n23:02:34  14 of 17 OK created sql table model lt_a_1000x.mart_company_daily .............. [OK in 26.33s]\n23:02:37  13 of 17 OK created sql table model lt_a_1000x.int_symbol_returns .............. [OK in 29.75s]\n23:02:38  16 of 17 OK created sql table model lt_a_1000x.dim_symbol_hierarchy ............ [OK in 17.78s]\n23:02:38  17 of 17 START sql table model lt_a_1000x.mart_drilldown_relative_strength ..... [RUN]\n23:02:58  17 of 17 OK created sql table model lt_a_1000x.mart_drilldown_relative_strength  [OK in 19.91s]\n23:02:58  \n23:02:58  Finished running 2 incremental models, 15 table models in 0 hours 6 minutes and 36.33 seconds (396.33s).\n23:02:58  \n23:02:58  Completed successfully\n23:02:58  \n23:02:58  Done. PASS=17 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=17\n"
+  }
+ ],
+ "concurrency_Medium_1c": {
+  "25": {
+   "queries": 250,
+   "errors": 0,
+   "wall_seconds": 10.2,
+   "qps": 24.43,
+   "p50": 0.49,
+   "p95": 1.91,
+   "max": 3.0,
+   "clusters": 1,
+   "size": "Medium"
+  },
+  "50": {
+   "queries": 500,
+   "errors": 0,
+   "wall_seconds": 17.5,
+   "qps": 28.62,
+   "p50": 0.42,
+   "p95": 5.13,
+   "max": 7.45,
+   "clusters": 1,
+   "size": "Medium"
+  }
+ }
+}
