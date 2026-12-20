@@ -1,0 +1,20 @@
+Beacon sync notes - Mon Oct 12
+(rough notes, typed during the call)
+
+- dashboard looks good, Sunday universe refresh ran fine. no action.
+
+- review bot on push to master has been dead since we added it.
+  Actions tab shows the claude-review-push run failing right away with
+  "Unsupported event type: push". turns out claude-code-action only accepts
+  PR / issue / workflow_dispatch events, push isn't supported.
+  fix (in ba67232): the push workflow now re-dispatches ITSELF via
+  workflow_dispatch and passes the pushed commit range (before..after),
+  and the second run does the actual review. GITHUB_TOKEN is allowed to
+  start workflow_dispatch runs so no extra secret needed.
+  also bumped actions/checkout to v6 in both review workflows.
+  can also kick off a review by hand: Actions > Claude review (push) > Run workflow.
+
+- separate thing: agent/README.md said the data quality agent uses an older
+  model. config.py actually runs claude-sonnet-5-5. fixed the README, same commit.
+
+- todo: someone look at compute quota again before turning the intraday jobs back on.
